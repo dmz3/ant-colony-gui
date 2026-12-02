@@ -1,0 +1,36 @@
+package com.aco;
+
+public class Node {
+    private final int id;
+    private final double x;
+    private final double y;
+
+    public Node(int id, double x, double y) {
+        this.id = id;
+        this.x = x;
+        this.y = y;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public double getX() {
+        return x;
+    }
+
+    public double getY() {
+        return y;
+    }
+
+    public double distanceTo(Node other) {
+        double dx = this.x - other.x;
+        double dy = this.y - other.y;
+        return Math.hypot(dx, dy);
+    }
+
+    @Override
+    public String toString() {
+        return "V" + (id + 1);
+    }
+}
